@@ -1,19 +1,24 @@
 import { useState } from "react";
 export default function XDictionary(){
     
-    const dictionary = [
-    { word: "React", meaning: "A JavaScript library for building user interfaces" },
-    { word: "Component", meaning: "Reusable piece of UI in React" },
-    { word: "State", meaning: "Object that stores component data" },
-    { word: "Props", meaning: "Data passed from parent to child component" },
-  ];
+    const dictionary = 
+[
+
+    { word: "React", meaning: "A JavaScript library for building user interfaces." },
+
+    { word: "Component", meaning: "A reusable building block in React." },
+
+    { word: "State", meaning: "An object that stores data for a component." }
+
+]
+
 
   const [searchword,setSearchword]=useState("");
   const [definition,setDefinition]=useState("");
 
   const handleSearch=()=>{
     const found=dictionary.find(
-        (item)=>item.word.toLocaleLowerCase()===searchword.toLocaleLowerCase()
+        (item)=>item.word.toLowerCase()===searchword.toLowerCase()
     );
     if(found){
         setDefinition(found.meaning);
